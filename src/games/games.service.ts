@@ -13,15 +13,22 @@ export class GamesService {
     return this.games;
   }
 
-  findOne(name: string) {
+  findOneName(name: string) {
     return this.games.find((e) => e.name == name);
+  }
+
+  findOneId(id: number) {
+    return this.games.find((e) => e.id == id);
   }
 
   //   create(game: string) {
   //     this.games.push(game);
   //   }
 
-  //   deleteOne(name: string) {
-  //     // return this.games.splice(name);
-  //   }
+  deleteOne(id: number) {
+    return this.games.splice(
+      this.games.findIndex((e) => e.id == id),
+      1,
+    );
+  }
 }

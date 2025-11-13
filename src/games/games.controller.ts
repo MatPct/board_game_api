@@ -2,7 +2,7 @@ import {
   Bind,
   Body,
   Controller,
-  //   Delete,
+  Delete,
   Get,
   Param,
   //   Post,
@@ -20,19 +20,25 @@ export class GamesController {
 
   @Get(':name')
   @Bind(Param())
-  findOne(params: { name: string }) {
+  findOneName(params: { name: string }) {
     // return 'cette action retourne le jeu : ' + params.name;
-    return this.gamesService.findOne(params.name);
+    return this.gamesService.findOneName(params.name);
+  }
+
+  @Get(':id')
+  @Bind(Param())
+  findOneId(params: { id: number }) {
+    // return 'cette action retourne le jeu : ' + params.name;
+    return this.gamesService.findOneId(params.id);
   }
 
   //   @Post()
   //   create(@Body('name') game: string) {
   //     return this.gamesService.create(game);
   //   }
-  /*
-  @Delete(':name')
-  deleteCat(@Param { name: string }) {
-    return this.gamesService.deleteOne(name);
+
+  @Delete(':id')
+  deleteCat(@Param('id') id: number) {
+    return this.gamesService.deleteOne(id);
   }
-    */
 }
