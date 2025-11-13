@@ -25,7 +25,7 @@ export class GamesController {
     return this.gamesService.findOneName(params.name);
   }
 
-  @Get(':id')
+  @Get('id/:id')
   @Bind(Param())
   findOneId(params: { id: number }) {
     // return 'cette action retourne le jeu : ' + params.name;
