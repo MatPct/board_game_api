@@ -1,4 +1,12 @@
-import { Bind, Body, Controller, Get, Param, Post } from '@nestjs/common';
+import {
+  Bind,
+  Body,
+  Controller,
+  //   Delete,
+  Get,
+  Param,
+  //   Post,
+} from '@nestjs/common';
 import { GamesService } from './games.service';
 
 @Controller('games')
@@ -14,11 +22,17 @@ export class GamesController {
   @Bind(Param())
   findOne(params: { name: string }) {
     // return 'cette action retourne le jeu : ' + params.name;
-    this.gamesService.findOne(params.name);
+    return this.gamesService.findOne(params.name);
   }
 
-  @Post()
-  create(@Body() game: string) {
-    return this.gamesService.create(game);
+  //   @Post()
+  //   create(@Body('name') game: string) {
+  //     return this.gamesService.create(game);
+  //   }
+  /*
+  @Delete(':name')
+  deleteCat(@Param { name: string }) {
+    return this.gamesService.deleteOne(name);
   }
+    */
 }
